@@ -14,6 +14,7 @@ public class Enemy : MonoBehaviour
     [SerializeField]private GameObject shieldObj;
     [SerializeField] private GameObject finisherTrigger;
     [SerializeField] private GameObject centerPoint;
+    [SerializeField] private GameObject hitbox;
     [SerializeField] private EnemyAiStates state;
     #region data
     private float distance;
@@ -60,6 +61,8 @@ public class Enemy : MonoBehaviour
 
     public bool LockedOn { get => lockedOn; set => lockedOn = value; }
     public GameObject CenterPoint { get => centerPoint; set => centerPoint = value; }
+    public GameObject Hitbox { get => hitbox; set => hitbox = value; }
+
     private void OnEnable() {
         PlayerLockOn.Enemies.Add(this);
     }

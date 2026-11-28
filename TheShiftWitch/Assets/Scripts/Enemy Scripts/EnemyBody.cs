@@ -34,5 +34,6 @@ public class EnemyBody : MonoBehaviour
                 enemy.Anim.Play("KnockedBack");
                 break;
         }
+        enemy.Hitbox.SetActive(false);
     }
 }
