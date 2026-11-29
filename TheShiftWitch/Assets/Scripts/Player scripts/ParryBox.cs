@@ -24,7 +24,8 @@ public class ParryBox : MonoBehaviour
             //screenshake
             screenshakeEvent?.Invoke(0.1f);
             //enemy staggered
-            enemy.Anim.Play("Staggered");
+            //enemy.Anim.Play("Staggered");
+            enemy.StaggerLeft = 0;
             //player animation
             player.Anim.Play("ParryCounter");
             // player invincibility frames

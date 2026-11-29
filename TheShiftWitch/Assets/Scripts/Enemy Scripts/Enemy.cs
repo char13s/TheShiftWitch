@@ -11,7 +11,7 @@ public class Enemy : MonoBehaviour
     public enum StatusEffectType { None, Burned, Frozen, Paralyzed }
     public enum EnemyAiStates { Null, Idle, Attacking, Chasing, ReturnToSpawn, Dead, Hit, StatusEffect, Grabbed, Staggered };
 
-    [SerializeField]private GameObject shieldObj;
+    [SerializeField] private GameObject shieldObj;
     [SerializeField] private GameObject finisherTrigger;
     [SerializeField] private GameObject centerPoint;
     [SerializeField] private GameObject hitbox;
@@ -35,7 +35,7 @@ public class Enemy : MonoBehaviour
     #endregion
 
     internal EnemyStats stats = new EnemyStats();
-    
+
 
     private Animator anim;
     private Player player;
@@ -52,12 +52,13 @@ public class Enemy : MonoBehaviour
     public int Shield { get => stats.StaggerLeft; set => shield = value; }
     public Player Player { get => player; set => player = value; }
     public bool Grounded { get => grounded; set => grounded = value; }
-    public int Cooldown { get => cooldown; set { cooldown = value; Anim.SetInteger("CoolDown",cooldown); } }
+    public int Cooldown { get => cooldown; set { cooldown = value; print("Cooling a nigga down"); Anim.SetFloat("CoolDown", cooldown); } }
     public int Health { get => stats.Health; set { stats.Health = value; DetermineIfDead(); } }
     public int StaggerLeft { get => stats.StaggerLeft; set { stats.StaggerLeft = value; TrackStagger(); } }
 
-    public bool Dead { get => dead; set { dead = value; Anim.SetBool("Dead",value); }
-}
+    public bool Dead {
+        get => dead; set { dead = value; Anim.SetBool("Dead", value); }
+    }
 
     public bool LockedOn { get => lockedOn; set => lockedOn = value; }
     public GameObject CenterPoint { get => centerPoint; set => centerPoint = value; }
@@ -66,26 +67,29 @@ public class Enemy : MonoBehaviour
     private void OnEnable() {
         PlayerLockOn.Enemies.Add(this);
     }
+    private void OnDisable() {
+        Health = 0;
+        Dead = true;
+    }
     private void Awake() {
-        Anim=GetComponent<Animator>();
+        Anim = GetComponent<Animator>();
         charCon = GetComponent<CharacterController>();
         GameObject center = Instantiate(new GameObject("Center Point"), transform);
         center.transform.position = CharCon.bounds.center;
         centerPoint = center;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+    void Start() {
 
         print("start");
-        Player=Player.GetPlayer();
+        Player = Player.GetPlayer();
+        RollAttack();
     }
 
     // Update is called once per frame
-    public virtual void Update()
-    {
+    public virtual void Update() {
         States();
-        if(Player!=null)
+        if (Player != null)
             Distance = Vector3.Distance(Player.transform.position, transform.position);
         if (!timelining)
             CharCon.Move(new Vector3(0, -4, 0) * Time.deltaTime);
@@ -93,11 +97,16 @@ public class Enemy : MonoBehaviour
     }
     private IEnumerator WaitForStaggerRecovery() {
         yield return new WaitForSeconds(4f);
+        StaggerLeft = 100;
         State = EnemyAiStates.Idle;
+        RollAttack();
     }
-    private IEnumerator WaitForCoolDown() { 
-        yield return new WaitForSeconds(1f);
-        Cooldown--;
+    private IEnumerator WaitForCoolDown() {
+        while (cooldown > 0) {
+            yield return new WaitForSeconds(1f);
+            Cooldown--;
+        }
+        RollAttack();
     }
     public void TakeDamage(int damage) {
 
@@ -111,20 +120,45 @@ public class Enemy : MonoBehaviour
             shieldObj.SetActive(true);
         }
     }
-    private void DetermineIfDead() { 
-    if(Health <= 0) {
+    public void Devoured() {
+        Health = 0;
+        EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
+    }
+    private void DetermineIfDead() {
+        if (Health <= 0) {
             Dead = true;
             State = EnemyAiStates.Dead;
             Anim.Play("Dead");
+            EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
         }
     }
     public void StartCooldown() {
+        print("coodown declining");
         StartCoroutine(WaitForCoolDown());
     }
-    private void TrackStagger() { 
-        if(stats.StaggerLeft <= 0) {
+    public void RollAttack() {
+        int roll = Random.Range(0, 100);
+        int attackIndex;
+
+        // 60% Base Combo (0-59), 25% Lunge (60-84), 15%  Overhead Slash(85-99)
+        if (roll < 60) {
+            attackIndex = 0;
+        }
+        else if (roll < 100) {
+            attackIndex = 1; // Lunge
+        }
+        else {
+
+            attackIndex = 2;// Overhead Slash
+        }
+            anim.SetInteger("roll", attackIndex);
+    }
+    private void TrackStagger() {
+        if (stats.StaggerLeft <= 0) {
             State = EnemyAiStates.Staggered;
-            Anim.Play("Stagger");
+            Anim.Play("Staggered");
+            finisherTrigger.SetActive(true);
+            EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
             StartCoroutine(WaitForStaggerRecovery());
         }
     }
@@ -135,17 +169,19 @@ public class Enemy : MonoBehaviour
     public void PullIn() => PlayAnimation("Pull In");
 
     public void KnockedUp() {
-        
+
         PlayAnimation("KnockedUp");
+        EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
     }
 
     public void KnockedBack() {
-        
+
         PlayAnimation("KnockedBack");
+        EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
     }
 
     public virtual void OnHit() {
-        
+
 
         if (!Grounded) {
             PlayAnimation("AirHit");
@@ -153,6 +189,8 @@ public class Enemy : MonoBehaviour
         else {
             anim.SetTrigger("Hurt");
             PlayAnimation("Hurt");
+            EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
+            RollAttack();
         }
     }
 
@@ -161,9 +199,9 @@ public class Enemy : MonoBehaviour
     #region Knockback & Physics Logic
 
     public void KnockBack(HitBoxType type) {
-       RotateToPlayer();
+        RotateToPlayer();
 
-        
+
 
         switch (type) {
             case HitBoxType.Normal:
@@ -173,6 +211,7 @@ public class Enemy : MonoBehaviour
 
             case HitBoxType.Heavy:
                 PlayAnimation("KnockedBack");
+                EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
                 StartHitMovement(ApplyKnockback(distance: 3.5f, duration: 0.25f));
                 break;
 
@@ -185,9 +224,10 @@ public class Enemy : MonoBehaviour
     }
 
     public void KnockDown() {
-        
+
         StartHitMovement(PushDown(speed: 50f));
         Anim.Play("Dropping");
+        EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
     }
     public void CancelKnocked() {
 
@@ -195,8 +235,9 @@ public class Enemy : MonoBehaviour
 
     }
     public void KnockUpABit() {
-        
+
         StartHitMovement(PushUp(distance: 1.15f, duration: 0.2f));
+        EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
     }
 
     #endregion
@@ -215,7 +256,7 @@ public class Enemy : MonoBehaviour
             Anim.Play(stateName);
         }
     }
-    
+
     /// <summary>
     /// Smoothly pushes the enemy backward along their local forward axis using an ease-out curve.
     /// </summary>
@@ -366,7 +407,7 @@ public class Enemy : MonoBehaviour
 
     public void RotateToPlayer() {
         if (Distance > 0.1f) {
-            Vector3 delta =Player.transform.position - transform.position;
+            Vector3 delta = Player.transform.position - transform.position;
             delta.y = 0;
             transform.rotation = Quaternion.LookRotation(delta);
         }
@@ -382,8 +423,8 @@ public class Enemy : MonoBehaviour
         // Pull 60% toward center of camera view, 40% toward player
         return Vector3.Lerp(playerPosition, screenCenterPoint, 0.6f);
     }
-    public void CalculateAttack(int dmg) { 
-    
+    public void CalculateAttack(int dmg) {
+
     }
 
 }

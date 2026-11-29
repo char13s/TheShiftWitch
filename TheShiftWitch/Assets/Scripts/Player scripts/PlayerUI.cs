@@ -21,8 +21,8 @@ public class PlayerUI : MonoBehaviour
         healthbar.maxValue = 100;
     }
     private void DisplayHealth() { 
-         
-        healthbar.value = player.Health;
+         if(player)
+            healthbar.value = player.Health;
         healthText.text = healthbar.value.ToString()+"/"+"100";
     }
 }

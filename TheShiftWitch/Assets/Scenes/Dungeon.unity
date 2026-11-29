@@ -1169,18 +1169,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.10054189
-      objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.020163655
-      objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.039518237
-      objectReference: {fileID: 0}
     - target: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_Name
       value: Knight Grunt (2)
@@ -1189,17 +1177,21 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2418731665458154903, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.03690934
+      objectReference: {fileID: 0}
     - target: {fileID: 2627572209611252439, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_SceneBindings.Array.data[0].value
       value: 
       objectReference: {fileID: 59426382}
-    - target: {fileID: 5379398731617308636, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 2627572209611252439, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
+      propertyPath: m_SceneBindings.Array.data[3].value
+      value: 
+      objectReference: {fileID: 2137138947}
     - target: {fileID: 7438118832444962237, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_TranslationOffsets.Array.data[0].x
-      value: -0.04099989
+      value: -0.04099965
       objectReference: {fileID: 0}
     - target: {fileID: 7438118832444962237, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_TranslationOffsets.Array.data[0].y
@@ -1207,15 +1199,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7438118832444962237, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_TranslationOffsets.Array.data[0].z
-      value: 0.07499933
+      value: 0.075000286
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 230487848}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
 --- !u!1 &120432096 stripped
 GameObject:
@@ -2870,33 +2859,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5618709905255107866, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
---- !u!1 &230487842 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-  m_PrefabInstance: {fileID: 120089599}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &230487848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 230487842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d255f1d66e62df2488fde16d76dc4eb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shieldObj: {fileID: 0}
-  finisherTrigger: {fileID: 0}
-  centerPoint: {fileID: 0}
-  state: 0
-  flankRadius: 4.2
-  chaseSpeedMultiplier: 1.4
-  cainaAttackDistance: 2.2
-  maxSimultaneousAttackers: 2
-  attackCooldown: 2.2
-  familiarConsumeHealthThreshold: 25
 --- !u!1 &233705950 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7906840150111776562, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
@@ -3422,33 +3384,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1124899923499368994, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
---- !u!1 &276731872 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-  m_PrefabInstance: {fileID: 4806803730110470400}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &276731878
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 276731872}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d255f1d66e62df2488fde16d76dc4eb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shieldObj: {fileID: 0}
-  finisherTrigger: {fileID: 0}
-  centerPoint: {fileID: 0}
-  state: 0
-  flankRadius: 6.09
-  chaseSpeedMultiplier: 1.4
-  cainaAttackDistance: 2.48
-  maxSimultaneousAttackers: 2
-  attackCooldown: 2.66
-  familiarConsumeHealthThreshold: 25
 --- !u!1 &280423643 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3634088531830679901, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
@@ -4849,33 +4784,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8846968009607289376, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
---- !u!1 &387343382 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-  m_PrefabInstance: {fileID: 647103794}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &387343388
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 387343382}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d255f1d66e62df2488fde16d76dc4eb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shieldObj: {fileID: 0}
-  finisherTrigger: {fileID: 0}
-  centerPoint: {fileID: 0}
-  state: 0
-  flankRadius: 4.2
-  chaseSpeedMultiplier: 1.4
-  cainaAttackDistance: 2.2
-  maxSimultaneousAttackers: 2
-  attackCooldown: 2.2
-  familiarConsumeHealthThreshold: 25
 --- !u!1 &390557842 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2214036678405426605, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
@@ -8090,18 +7998,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.10054231
-      objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.020164132
-      objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.039517432
-      objectReference: {fileID: 0}
     - target: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_Name
       value: Knight Grunt (3)
@@ -8110,17 +8006,25 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2418731665458154903, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.03690958
+      objectReference: {fileID: 0}
+    - target: {fileID: 2418731665458154903, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.030296326
+      objectReference: {fileID: 0}
     - target: {fileID: 2627572209611252439, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_SceneBindings.Array.data[0].value
       value: 
       objectReference: {fileID: 59426382}
-    - target: {fileID: 5379398731617308636, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 2627572209611252439, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
+      propertyPath: m_SceneBindings.Array.data[3].value
+      value: 
+      objectReference: {fileID: 2137138947}
     - target: {fileID: 7438118832444962237, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_TranslationOffsets.Array.data[0].x
-      value: -0.040999413
+      value: -0.04099965
       objectReference: {fileID: 0}
     - target: {fileID: 7438118832444962237, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_TranslationOffsets.Array.data[0].y
@@ -8128,15 +8032,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7438118832444962237, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_TranslationOffsets.Array.data[0].z
-      value: 0.07500172
+      value: 0.07499981
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 387343388}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
 --- !u!1 &647878005 stripped
 GameObject:
@@ -8620,18 +8521,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.10054219
-      objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.020163417
-      objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.039518088
-      objectReference: {fileID: 0}
     - target: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_Name
       value: Knight Grunt (1)
@@ -8640,14 +8529,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2418731665458154903, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.036909103
+      objectReference: {fileID: 0}
+    - target: {fileID: 2418731665458154903, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.030295849
+      objectReference: {fileID: 0}
     - target: {fileID: 2627572209611252439, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_SceneBindings.Array.data[0].value
       value: 
       objectReference: {fileID: 59426382}
-    - target: {fileID: 5379398731617308636, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 2627572209611252439, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
+      propertyPath: m_SceneBindings.Array.data[3].value
+      value: 
+      objectReference: {fileID: 2137138947}
     - target: {fileID: 7438118832444962237, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_TranslationOffsets.Array.data[0].x
       value: -0.041000366
@@ -8663,10 +8560,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2113651197}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
 --- !u!1 &690887678 stripped
 GameObject:
@@ -25171,6 +25065,71 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 5502692745129667678, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
+--- !u!1001 &2022755554
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.0359137
+      objectReference: {fileID: 0}
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.01555872
+      objectReference: {fileID: 0}
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 12.590341
+      objectReference: {fileID: 0}
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3151207267771516566, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6626206318394796900, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_SceneBindings.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6626206318394796900, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_SceneBindings.Array.data[4].key
+      value: 
+      objectReference: {fileID: 6957057563279174100, guid: bda8e85ad092c484196773eef500a636, type: 2}
+    - target: {fileID: 8352807638961279899, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_Name
+      value: Knight Finisher
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
 --- !u!1 &2023953022 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5506373649480161637, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
@@ -25291,8 +25250,8 @@ MonoBehaviour:
   dashCooldown: 0.35
   vCam: {fileID: 626862337}
   cameraTarget: {fileID: 1209028766}
-  baseCameraDistance: 3.16
-  cameraTargetHeight: 0.66
+  baseCameraDistance: 5.18
+  cameraTargetHeight: 1.66
   dashCamDampDuration: 0.28
 --- !u!1 &2051969266 stripped
 GameObject:
@@ -26085,33 +26044,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1195962763324605128, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
---- !u!1 &2113651191 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-  m_PrefabInstance: {fileID: 681661797}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2113651197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2113651191}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d255f1d66e62df2488fde16d76dc4eb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shieldObj: {fileID: 0}
-  finisherTrigger: {fileID: 0}
-  centerPoint: {fileID: 0}
-  state: 0
-  flankRadius: 4.2
-  chaseSpeedMultiplier: 1.4
-  cainaAttackDistance: 2.2
-  maxSimultaneousAttackers: 2
-  attackCooldown: 2.2
-  familiarConsumeHealthThreshold: 25
 --- !u!1 &2114862703 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4238860879560934258, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
@@ -26464,6 +26396,17 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1048660063949963750, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
+--- !u!114 &2137138947 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5501419074818450182, guid: 320216ad0892766489e4206a9c09e8c0, type: 3}
+  m_PrefabInstance: {fileID: 1451193646}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2137870527 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4104239832622475990, guid: de1ce15c5469e2949aaff5157f998fd0, type: 3}
@@ -27972,6 +27915,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6486269560714963167, guid: cb957d12a2146d54cbc50652221b5740, type: 3}
+      propertyPath: RotationSmoothTime
+      value: 0.0047
+      objectReference: {fileID: 0}
     - target: {fileID: 6496336386814482120, guid: cb957d12a2146d54cbc50652221b5740, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0.0000023478776
@@ -28660,18 +28607,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.10054189
-      objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.020163536
-      objectReference: {fileID: 0}
-    - target: {fileID: 931287355417776798, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.039518178
-      objectReference: {fileID: 0}
     - target: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
       propertyPath: m_Name
       value: Knight Grunt
@@ -28680,17 +28615,14 @@ PrefabInstance:
       propertyPath: m_SceneBindings.Array.data[0].value
       value: 
       objectReference: {fileID: 59426382}
-    - target: {fileID: 5379398731617308636, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 2627572209611252439, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
+      propertyPath: m_SceneBindings.Array.data[3].value
+      value: 
+      objectReference: {fileID: 2137138947}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 951646927336197819, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 276731878}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe86ef474fba89c44abab37f1fd0475c, type: 3}
 --- !u!1001 &6465968537709487775
 PrefabInstance:
@@ -30291,5 +30223,6 @@ SceneRoots:
   - {fileID: 823000976}
   - {fileID: 1779193863}
   - {fileID: 1076797514}
+  - {fileID: 2022755554}
   - {fileID: 812151559}
   - {fileID: 1400767122}

@@ -7,5 +7,6 @@ public class EnemyAttacks : StateMachineBehaviour
     }
     public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex) {
         animator.applyRootMotion = false;
+        animator.gameObject.GetComponent<EnemyAnimEvents>().DeactivateHitbox();
     }
 }

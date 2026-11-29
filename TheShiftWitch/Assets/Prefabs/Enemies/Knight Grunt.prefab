@@ -245,7 +245,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8103239277851585829
 Transform:
   m_ObjectHideFlags: 0
@@ -321,6 +321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68060e289f4d99245a04461f918ddf53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  finisherDirectorGameObject: {fileID: 894284209889942056}
   finisherDirector: {fileID: 2627572209611252439}
   finisherAnchor: {fileID: 1858666242820248325}
   stepInDuration: 0.12
@@ -425,11 +426,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.01555872
+      value: -4.107
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.909631
+      value: -10.85
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1137,7 +1138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2334144047769534077, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.030295849
+      value: -0.030295372
       objectReference: {fileID: 0}
     - target: {fileID: 2334144047769534077, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1830,6 +1831,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2949396826134897767}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4299944167937207369}
   m_SourcePrefab: {fileID: 100100000, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
 --- !u!4 &468160480562058241 stripped
 Transform:
@@ -1854,8 +1858,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shieldObj: {fileID: 0}
-  finisherTrigger: {fileID: 0}
+  finisherTrigger: {fileID: 8308860663221353601}
   centerPoint: {fileID: 0}
+  hitbox: {fileID: 2751139738467583815}
   state: 0
 --- !u!143 &3004018044504443651
 CharacterController:
@@ -1895,6 +1900,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hitbox: {fileID: 2751139738467583815}
+--- !u!114 &4299944167937207369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951646927336197819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: fb86521fb7547ee40aecb9a5d3b9ab4c, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 5379398731617308636}
+          m_TargetAssemblyTypeName: KnightClass, Assembly-CSharp
+          m_MethodName: Devoured
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!95 &5809381485512937083 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 019df69c9b13e46409c3490b3c31dfb8, type: 3}
@@ -2083,7 +2118,7 @@ ParentConstraint:
   m_TranslationAtRest: {x: -0.041000046, y: -0.008999978, z: 0.075000115}
   m_RotationAtRest: {x: 11.6043825, y: 172.77087, z: -99.406204}
   m_TranslationOffsets:
-  - {x: -0.04100001, y: -0.009000301, z: 0.07499981}
+  - {x: -0.04099989, y: -0.008999348, z: 0.07499981}
   m_RotationOffsets:
   - {x: 11.604381, y: 172.77089, z: -99.40618}
   m_AffectTranslationX: 1
@@ -2146,6 +2181,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626206318394796900, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_SceneBindings.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6626206318394796900, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_SceneBindings.Array.data[4].key
+      value: 
+      objectReference: {fileID: 6957057563279174100, guid: bda8e85ad092c484196773eef500a636, type: 2}
+    - target: {fileID: 6626206318394796900, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
       propertyPath: m_SceneBindings.Array.data[1].value
       value: 
       objectReference: {fileID: 5809381485512937083}
@@ -2153,19 +2196,28 @@ PrefabInstance:
       propertyPath: m_SceneBindings.Array.data[2].value
       value: 
       objectReference: {fileID: 951646927336197819}
+    - target: {fileID: 6626206318394796900, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+      propertyPath: m_SceneBindings.Array.data[4].value
+      value: 
+      objectReference: {fileID: 4299944167937207369}
     - target: {fileID: 8352807638961279899, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
       propertyPath: m_Name
       value: Knight Finisher
       objectReference: {fileID: 0}
     - target: {fileID: 8352807638961279899, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+--- !u!1 &894284209889942056 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8352807638961279899, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}
+  m_PrefabInstance: {fileID: 9187906786115439027}
+  m_PrefabAsset: {fileID: 0}
 --- !u!320 &2627572209611252439 stripped
 PlayableDirector:
   m_CorrespondingSourceObject: {fileID: 6626206318394796900, guid: 502b0e47c9df5004c8e450b0fde558b1, type: 3}

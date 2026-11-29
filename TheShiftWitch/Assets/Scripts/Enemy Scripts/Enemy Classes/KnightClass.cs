@@ -9,8 +9,9 @@ public class KnightClass : Enemy
 
        // IsVisible = IsOnScreen();
         Anim.SetFloat("Distance", Distance);
-       // Anim.SetBool("IsVisible", IsVisible);
-
+        // Anim.SetBool("IsVisible", IsVisible);
+        int id = gameObject.GetInstanceID();
+        Anim.SetBool("CanAttack", EnemyAttackCoordinator.CanAttack(id));
         // OFF-SCREEN MOVEMENT: Steer back into camera frustum using CharacterController
 
     }

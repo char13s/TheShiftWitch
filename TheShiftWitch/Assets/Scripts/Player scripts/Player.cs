@@ -50,6 +50,7 @@ public class Player : MonoBehaviour
         Hitbox.onImpact += PlayDynamicShake;
         HurtBox.onImpact += PlayDynamicShake;
         ParryBox.screenshakeEvent += PlayDynamicShake;
+        Health = 100;
     }
     private void OnDisable() {
         Hitbox.onImpact -= PlayDynamicShake;
@@ -57,7 +58,7 @@ public class Player : MonoBehaviour
         ParryBox.screenshakeEvent -= PlayDynamicShake;
     }
     private void Start() {
-        Health = 100;
+        
     }
     private void PlayDynamicShake(float intensity) {
         if (pulse == null) return;

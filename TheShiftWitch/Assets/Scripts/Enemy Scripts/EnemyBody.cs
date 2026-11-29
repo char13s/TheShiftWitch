@@ -12,7 +12,7 @@ public class EnemyBody : MonoBehaviour
     }
     public void SetBodyColor(Color color) {
         //StartCoroutine(ChangeColorTemporarily(color, 0.2f));
-        Enemy.TakeDamage(10);
+        Enemy.TakeDamage(30);
         //if(!enemy.Dead)
 
             

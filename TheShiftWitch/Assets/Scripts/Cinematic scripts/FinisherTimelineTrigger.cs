@@ -7,6 +7,7 @@ using UnityEngine.Playables;
 public class FinisherTimelineTrigger : Interactable
 {
     [Header("Timeline & Alignment")]
+    [SerializeField] private GameObject finisherDirectorGameObject;
     [SerializeField] private PlayableDirector finisherDirector;
     [SerializeField] private Transform finisherAnchor; // Exact offset & facing for the clip
     [SerializeField] private float stepInDuration = 0.12f;
@@ -22,6 +23,10 @@ public class FinisherTimelineTrigger : Interactable
     private bool isPlayingFinisher = false;
     public static event UnityAction<int> freezeControls;
 
+    private void OnEnable() {
+        //GameObject finisher=Instantiate(finisherDirectorGameObject,finisherAnchor.position,Quaternion.identity);
+        //finisherDirector=finisher.GetComponent<PlayableDirector>();
+    }
     private void Awake() {
         GetComponent<Collider>().isTrigger = true;
         ownerEnemy = GetComponentInParent<Enemy>();
@@ -40,7 +45,7 @@ public class FinisherTimelineTrigger : Interactable
     public override void OnTriggerEnter(Collider other) {
         base.OnTriggerEnter(other);
         if (other.CompareTag(playerTag)) {
-            Debug.Log("player in finisher");
+            //Debug.Log("player in finisher");
             playerInZone = true;
             cachedPlayer = other.transform;
         }
@@ -63,7 +68,7 @@ public class FinisherTimelineTrigger : Interactable
     public bool TryStartFinisher(Transform playerOverride = null) {
         if (isPlayingFinisher || finisherDirector == null) return false;
         if (requireStaggerBroken && !isStaggerBroken) return false;
-
+        print("play the clip");
         Transform player = playerOverride != null ? playerOverride : cachedPlayer;
         if (player == null || (!playerInZone && playerOverride == null)) return false;
 
@@ -102,7 +107,8 @@ public class FinisherTimelineTrigger : Interactable
 
         player.position = targetPos;
         player.rotation = targetRot;
-
+        print("timeline activate!");
+        finisherDirectorGameObject.transform.SetParent(null);
         finisherDirector.time = 0;
         finisherDirector.Play();
     }
