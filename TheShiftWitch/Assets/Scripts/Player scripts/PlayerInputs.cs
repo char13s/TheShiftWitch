@@ -11,6 +11,7 @@ public class PlayerInputs : MonoBehaviour
     private PlayerInput map;
     CharacterController charcon;
     Interactable currentInteractable;
+    Vector2 moveInput;
     private void OnEnable() {
         FinisherTimelineTrigger.freezeControls += SwitchMaps;
         Interactable.sendThis += (interactable) => { currentInteractable = interactable; print("interactable found"); };
@@ -27,6 +28,9 @@ public class PlayerInputs : MonoBehaviour
         map = GetComponent<PlayerInput>();
         animator = GetComponent<Animator>();
     }
+    private void OnMove(InputValue input) {
+        moveInput=input.Get<Vector2>();
+    }
     private void OnLightAttack() { 
         animator.SetTrigger("LightAttack");
     }
@@ -34,6 +38,12 @@ public class PlayerInputs : MonoBehaviour
         animator.Play("Parry");
     }
     private void OnDodge() {
+        Vector3 dodgeDir = GetDesiredDodgeDirection();
+
+        // Snap facing immediately so the character doesn't wait to turn first
+        if (dodgeDir.sqrMagnitude > 0.001f) {
+            transform.rotation = Quaternion.LookRotation(dodgeDir);
+        }
         animator.Play("Dodge");
     }
     private void OnDevour() {
@@ -66,5 +76,27 @@ public class PlayerInputs : MonoBehaviour
         //}
         //print("Map switched");
         ////controls = val;
+    }
+    public Vector3 GetDesiredDodgeDirection() {
+        // Read your movement stick/WASD input (x = horizontal/strafe, z = vertical/forward)
+        Vector2 input = moveInput;
+
+        Transform cam = Camera.main != null ? Camera.main.transform : transform;
+        Vector3 camForward = cam.forward;
+        Vector3 camRight = cam.right;
+        camForward.y = 0f;
+        camRight.y = 0f;
+        camForward.Normalize();
+        camRight.Normalize();
+
+        Vector3 desiredDir = camForward * input.y + camRight * input.x;
+
+        // If stick is neutral, fall back to current facing direction instead of waiting
+        if (desiredDir.sqrMagnitude < 0.001f) {
+            desiredDir = transform.forward;
+            desiredDir.y = 0f;
+        }
+
+        return desiredDir.normalized;
     }
 }
