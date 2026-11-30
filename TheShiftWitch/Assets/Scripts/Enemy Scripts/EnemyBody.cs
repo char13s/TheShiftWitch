@@ -5,6 +5,7 @@ public class EnemyBody : MonoBehaviour
 {
     private Enemy enemy;
     private MeshRenderer body;
+    public AudioClip[]damagedAudioClips;
     public Enemy Enemy { get => enemy; set => enemy = value; }
     private void Start() {
         enemy = GetComponentInParent<Enemy>();
@@ -35,5 +36,9 @@ public class EnemyBody : MonoBehaviour
                 break;
         }
         enemy.Hitbox.SetActive(false);
+        if (damagedAudioClips.Length > 0) {
+            var index = Random.Range(0, damagedAudioClips.Length);
+            AudioSource.PlayClipAtPoint(damagedAudioClips[index], enemy.transform.position, 1);
+        }
     }
 }

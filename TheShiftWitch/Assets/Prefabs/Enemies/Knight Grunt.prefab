@@ -46,6 +46,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44fd8ef7837ee484694588abe7dbae20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damagedAudioClips:
+  - {fileID: 8300000, guid: ab1c69310e79bf447b8864b250081710, type: 3}
+  - {fileID: 8300000, guid: f738fd135bc2a514ebb0024baba03414, type: 3}
+  - {fileID: 8300000, guid: 9695bf05ecbcf0a4380dfd032f6adb60, type: 3}
+  - {fileID: 8300000, guid: c76e04e4314c4f1428e82db69ee331f5, type: 3}
+  - {fileID: 8300000, guid: 2a4b8bd9533cf384dafaaa319b8160fe, type: 3}
 --- !u!65 &8972666027504299591
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1862,6 +1868,7 @@ MonoBehaviour:
   centerPoint: {fileID: 0}
   hitbox: {fileID: 2751139738467583815}
   state: 0
+  staggered: {fileID: 8300000, guid: 3ce4dd390a5167640a6995cd8c41a570, type: 3}
 --- !u!143 &3004018044504443651
 CharacterController:
   m_ObjectHideFlags: 0

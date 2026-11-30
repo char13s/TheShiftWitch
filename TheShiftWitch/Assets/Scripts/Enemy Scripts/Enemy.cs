@@ -16,6 +16,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject centerPoint;
     [SerializeField] private GameObject hitbox;
     [SerializeField] private EnemyAiStates state;
+    [Space]
+    [Header("Audio clips")]
+    [SerializeField] AudioClip staggered;
     #region data
     private float distance;
     private bool dead;
@@ -160,6 +163,7 @@ public class Enemy : MonoBehaviour
             finisherTrigger.SetActive(true);
             EnemyAttackCoordinator.ReleaseSlot(gameObject.GetInstanceID());
             StartCoroutine(WaitForStaggerRecovery());
+            AudioSource.PlayClipAtPoint(staggered,transform.position);
         }
     }
     #region Reaction Animations & States
