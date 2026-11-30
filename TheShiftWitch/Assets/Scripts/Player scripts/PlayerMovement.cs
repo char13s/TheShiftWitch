@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(StarterAssets.StarterAssetsInputs))]
-    public class BaseMovementAndCamera : MonoBehaviour
+    public class PlayerMovement : MonoBehaviour
 {
     public enum MoveState
     {
@@ -23,7 +23,7 @@ using UnityEngine.InputSystem;
     [Tooltip("Optional hook if your combat script wants to freeze walking during swings.")]
     public bool lockMovement;
     public bool lockRotation;
-
+    
     [Header("Jump & Gravity")]
     public float jumpHeight = 3.0f;
     public float gravity = -35.0f;
@@ -89,7 +89,7 @@ using UnityEngine.InputSystem;
 
         _animIDSpeed = Animator.StringToHash("Speed");
         _animIDGrounded = Animator.StringToHash("Grounded");
-        _animIDJump = Animator.StringToHash("Jump");
+        //_animIDJump = Animator.StringToHash("Jump");
 
         _jumpTimeoutDelta = jumpTimeout;
         _fallTimeoutDelta = fallTimeout;
@@ -262,4 +262,5 @@ using UnityEngine.InputSystem;
         cameraTarget.position = Vector3.Lerp(cameraTarget.position, desiredFocus, Time.deltaTime * 14f);
         orbital.Radius = Mathf.Lerp(orbital.Radius, baseCameraDistance, Time.deltaTime * 8f);
     }
+
 }

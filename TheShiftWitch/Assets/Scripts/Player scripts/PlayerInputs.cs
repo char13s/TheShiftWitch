@@ -31,6 +31,9 @@ public class PlayerInputs : MonoBehaviour
     private void OnMove(InputValue input) {
         moveInput=input.Get<Vector2>();
     }
+    public void OnJump(InputValue value) {
+        animator.Play("Jump");
+    }
     private void OnLightAttack() { 
         animator.SetTrigger("LightAttack");
     }

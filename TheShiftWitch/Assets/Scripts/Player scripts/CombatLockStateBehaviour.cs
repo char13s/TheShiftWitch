@@ -6,13 +6,13 @@ public class CombatLockStateBehaviour : StateMachineBehaviour
     [SerializeField] private bool lockMove = true;
     [SerializeField] private bool lockRot = true;
 
-    private BaseMovementAndCamera _movement;
+    private PlayerMovement _movement;
     private bool _appliedMove;
     private bool _appliedRot;
 
     public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex) {
         if (_movement == null) {
-            _movement = animator.GetComponentInParent<BaseMovementAndCamera>();
+            _movement = animator.GetComponentInParent<PlayerMovement>();
         }
         if (_movement == null) return;
 
